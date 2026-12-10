@@ -27,6 +27,7 @@ export default function Home() {
   };
 
   const filter = (checked, id) => {
+<<<<<<< HEAD
   const newtodo = todo.map((items) => {
     if(item.id === id){
       return {
@@ -38,12 +39,17 @@ export default function Home() {
   return item
   })
   setTodo(newtodo)
+=======
+    if ((checked = true)) {
+    }
+>>>>>>> origin/main
   };
 
   const delall = () => {
     setTodo([]);
   };
 
+<<<<<<< HEAD
   const filteredTodo = todo.filter((item) => {
     if (active === "Active") {
       return !item.isComplete;
@@ -62,6 +68,8 @@ export default function Home() {
 
 
 
+=======
+>>>>>>> origin/main
   return (
     <div className="min-h-screen w-full bg-white text-black flex justify-center items-center flex-col">
       <div className="flex flex-col">
@@ -87,6 +95,7 @@ export default function Home() {
 
         <div className="flex justify-between">
           <div className="flex gap-2">
+<<<<<<< HEAD
                      <button onClick={() => setactive("All")}>
               All
             </button>
@@ -95,6 +104,15 @@ export default function Home() {
               Active
             </button>
           <button onClick={() => setactive("Completed")}>
+=======
+            <button>All</button>
+            <button>Active</button>
+            <button
+              onClick={() => {
+                filter(todo.isComplete);
+              }}
+            >
+>>>>>>> origin/main
               Completed
             </button>
           </div>

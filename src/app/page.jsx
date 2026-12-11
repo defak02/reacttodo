@@ -1,4 +1,3 @@
-
 "use client";
 import { useState } from "react";
 
@@ -48,7 +47,6 @@ export default function Home() {
     setTodo([]);
   };
 
-  
   const filteredTodo = todo.filter((item) => {
     if (active === "Active") {
       return !item.isComplete;
@@ -62,13 +60,14 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen w-full bg-white text-black flex justify-center items-center flex-col">
-      <div className="flex flex-col">
+    <div className="min-h-screen w-full bg-[#EAF0EB] text-black flex justify-center items-center flex-col">
+      <div className="flex flex-col bg-white gap-10 p-10 rounded-3xl ">
+        <h1 className="text-4xl text-[#213D35] font-black"> 📝 My Task</h1>
 
-        <div>
+        <div className="bg-[#F4F8F5] border border-[#DCE9E2] w-150 flex justify-between p-5 rounded-2xl gap-2">
           <input
             value={text}
-            className="border border-black p-2"
+            className="bg-[#FFFFFF] p-2 w-100 rounded-xl h-15"
             onChange={(event) => {
               settext(event.target.value);
             }}
@@ -81,23 +80,40 @@ export default function Home() {
             }}
           />
 
-          <button className="bg-green-100 w-20" onClick={addtodo}>
-            Add
+          <button
+            className="bg-[#236B53] text-white  text-2xl w-35 rounded-xl hover:bg-green-900"
+            onClick={addtodo}
+          >
+            + Add Task
           </button>
         </div>
+        <div>
+          <h1 className="text-[#7A8881] flex justify-end font-bold">
+            {" "}
+            ↩ Enter to add a task
+          </h1>
+        </div>
 
-    
-        <div className="flex justify-between">
+        <div className="flex justify-between border-b border-[#DCE9E2] pb-2">
           <div className="flex gap-2">
-            <button onClick={() => setactive("All")}>
+            <button
+              className="text-[#7B8680] hover:text-black hover:border-b border-black"
+              onClick={() => setactive("All")}
+            >
               All
             </button>
 
-            <button onClick={() => setactive("Active")}>
+            <button
+              className="text-[#7B8680] hover:text-black hover:border-b border-black"
+              onClick={() => setactive("Active")}
+            >
               Active
             </button>
 
-            <button onClick={() => setactive("Completed")}>
+            <button
+              className="text-[#7B8680] hover:text-black hover:border-b border-black "
+              onClick={() => setactive("Completed")}
+            >
               Completed
             </button>
           </div>
@@ -105,41 +121,49 @@ export default function Home() {
           {filteredTodo.length}
         </div>
 
-        
-        {filteredTodo.map((item) => {
-          return (
-            <div
-              className="border border-black flex gap-3 justify-between p-3"
-              key={item.id}
-            >
-              <div className="flex gap-2">
-                <input
-                  checked={item.isComplete}
-                  onChange={(event) => {
-                    filter(event.target.checked, item.id);
-                  }}
-                  type="checkbox"
-                />
-
-                <span className={item.isComplete ? "line-through text-gray-400" : ""}>
-                  {item.name}
-                </span>
-              </div>
-
-              <button
-                onClick={() => delone(item.id)}
-                className="border border-gray rounded-full"
+        <div className=" flex flex-col  border-b border-[#DCE9E2 ] ">
+          {filteredTodo.map((item) => {
+            return (
+              <div
+                className=" flex gap-5 justify-between p-3 shadow-sm"
+                key={item.id}
               >
-                X
-              </button>
-            </div>
-          );
-        })}
+                <div className="flex gap-2">
+                  <input
+                    checked={item.isComplete}
+                    onChange={(event) => {
+                      filter(event.target.checked, item.id);
+                    }}
+                    type="checkbox"
+                  />
 
-        <button className="bg-red-100 w-20" onClick={delall}>
+                  <span
+                    className={
+                      item.isComplete
+                        ? "line-through text-gray-400"
+                        : " text-xl"
+                    }
+                  >
+                    {item.name}
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => delone(item.id)}
+                  className=" w-5 rounded-full hover:bg-gray-400"
+                >
+                  🗑️
+                </button>
+              </div>
+            );
+          })}
+        </div>
+        <button
+          className="bg-red-100 w-22 p-2 rounded-2xl flex "
+          onClick={delall}
+        >
           Delete All
         </button>
-
       </div>
     </div>
   );

@@ -122,41 +122,42 @@ export default function Home() {
         </div>
 
         <div className=" flex flex-col  border-b border-[#DCE9E2 ] ">
-          {filteredTodo.map((item) => {
-            return (
-              <div
-                className=" flex gap-5 justify-between p-3 shadow-sm"
-                key={item.id}
-              >
-                <div className="flex gap-2">
-                  <input
-                    checked={item.isComplete}
-                    onChange={(event) => {
-                      filter(event.target.checked, item.id);
-                    }}
-                    type="checkbox"
-                  />
+          {todo.length === 0 ? (
+  <div className="text-center p-5">
+    <h2>Your todo list starts here</h2>
+    <p>Add your first task and start getting things done.</p>
+  </div>
+) : (
+  filteredTodo.map((item) => {
+    return (
+      <div
+        className="border border-black flex gap-3 justify-between p-3"
+        key={item.id}
+      >
+        <div className="flex gap-2">
+          <input
+            checked={item.isComplete}
+            onChange={(event) => {
+              filter(event.target.checked, item.id);
+            }}
+            type="checkbox"
+          />
 
-                  <span
-                    className={
-                      item.isComplete
-                        ? "line-through text-gray-400"
-                        : " text-xl"
-                    }
-                  >
-                    {item.name}
-                  </span>
-                </div>
+          <span className={item.isComplete ? "line-through text-gray-400" : ""}>
+            {item.name}
+          </span>
+        </div>
 
-                <button
-                  onClick={() => delone(item.id)}
-                  className=" w-5 rounded-full hover:bg-gray-400"
-                >
-                  🗑️
-                </button>
-              </div>
-            );
-          })}
+        <button
+          onClick={() => delone(item.id)}
+          className="border border-gray rounded-full"
+        >
+          X
+        </button>
+      </div>
+    );
+  })
+)}
         </div>
         <button
           className="bg-red-100 w-22 p-2 rounded-2xl flex "

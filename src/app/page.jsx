@@ -121,43 +121,50 @@ export default function Home() {
           {filteredTodo.length}
         </div>
 
-        <div className=" flex flex-col  border-b border-[#DCE9E2 ] ">
+        <div className=" flex flex-col   ">
           {todo.length === 0 ? (
-  <div className="text-center p-5">
-    <h2>Your todo list starts here</h2>
-    <p>Add your first task and start getting things done.</p>
-  </div>
-) : (
-  filteredTodo.map((item) => {
-    return (
-      <div
-        className="border border-black flex gap-3 justify-between p-3"
-        key={item.id}
-      >
-        <div className="flex gap-2">
-          <input
-            checked={item.isComplete}
-            onChange={(event) => {
-              filter(event.target.checked, item.id);
-            }}
-            type="checkbox"
-          />
+            <div className="text-center p-5">
+              <h1 className="text-5xl">✅</h1>
+              <h2 className="text-[#304C3E] text-xl">
+                Your todo list starts here
+              </h2>
+              <p className="text-[#7A8881]">Add your first task above.</p>
+            </div>
+          ) : (
+            filteredTodo.map((item) => {
+              return (
+                <div
+                  className="shadow-[0_3px_0_#e5e7eb] border border-gray-200 flex gap-3 justify-between p-3"
+                  key={item.id}
+                >
+                  <div className="flex gap-2">
+                    <input
+                      checked={item.isComplete}
+                      onChange={(event) => {
+                        filter(event.target.checked, item.id);
+                      }}
+                      type="checkbox"
+                    />
 
-          <span className={item.isComplete ? "line-through text-gray-400" : ""}>
-            {item.name}
-          </span>
-        </div>
+                    <span
+                      className={
+                        item.isComplete ? "line-through text-gray-400" : ""
+                      }
+                    >
+                      {item.name}
+                    </span>
+                  </div>
 
-        <button
-          onClick={() => delone(item.id)}
-          className="border border-gray rounded-full"
-        >
-          X
-        </button>
-      </div>
-    );
-  })
-)}
+                  <button
+                    onClick={() => delone(item.id)}
+                    className=" w-5 rounded-full hover:bg-green-900"
+                  >
+                    X
+                  </button>
+                </div>
+              );
+            })
+          )}
         </div>
         <button
           className="bg-red-100 w-22 p-2 rounded-2xl flex "
